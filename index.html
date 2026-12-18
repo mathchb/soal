@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" style="--fa-font: 'B Zar', 'B Zar', 'Vazirmatn', Tahoma, sans-serif; --ts: 1.08; --frame-color: #000000; --frame-w: 1.5px;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ریاضی و امار3 — و پاسخ‌نامه</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/b-zar-font@v1.0.0/B-Zar-font-face.css" rel="stylesheet" type="text/css">
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font@v1.0.0/B-Nazanin-font-face.css" rel="stylesheet" type="text/css">
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css">
+    <style>
+:root { --fa-font: 'B Zar', 'B Zar', 'Vazirmatn', Tahoma, sans-serif; --ts: 1.08; --frame-color: #000000; --frame-w: 1.5px; --accent: #1e3a8a; }
+[hidden]{display:none !important}
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+    }
+    html, body {
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+    }
+    body {
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff;
+      color: #000;
+      line-height: 1.5;
+      padding: 15px;
+      min-width: 210mm;
+    }
+
+    /* ===== نوار ابزار بالای صفحه (چاپ نمی‌شود) ===== */
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 15px auto;
+      background: #ffffff;
+      padding: 12px 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toolbar-title {
+      font-family: var(--fa-font);
+      font-size: 15.5px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .toolbar-hint {
+      font-family: var(--fa-font);
+      font-size: 12.5px;
+      color: #334155;
+      font-weight: bold;
+      margin-top: 2px;
+    }
+    .toolbar-opt {
+      font-family: var(--fa-font);
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .btn {
+      border: none;
+      padding: 7px 14px;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #1e3a8a;
+      color: #ffffff;
+    }
+    .btn:hover {
+      background-color: #1e40af;
+    }
+
+    /* ===== ساختار صفحات A4 ===== */
+    #pdf-wrapper {
+      width: 210mm;
+      margin: 0 auto;
+    }
+    .pdf-page {
+      width: 210mm;
+      min-height: 296mm;
+      background: #ffffff;
+      padding: 5.5mm 8.5mm;
+      margin-bottom: 15px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--fa-font);
+      font-weight: bold;
+    }
+    .page-content {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--fa-font);
+      font-weight: bold;
+    }
+
+    /* ===== کادر سربرگ کاملاً جدا از کادر سؤالات ===== */
+    .header-box-wrap {
+      width: 100%;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .header-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      margin-bottom: 0;
+      font-family: var(--fa-font);
+      font-size: calc(13px * var(--ts));
+      font-weight: bold;
+      direction: rtl;
+      background: #ffffff;
+    }
+    .header-table td {
+      border: var(--frame-w) solid var(--frame-color);
+      padding: 4px 7px;
+      vertical-align: middle;
+      text-align: right;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    .header-center {
+      text-align: center !important;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff !important;
+      font-size: 13.6px;
+      line-height: 1.38;
+    }
+    .header-link {
+      font-family: var(--fa-font);
+      font-weight: bold;
+      color: #047857;
+      text-decoration: underline;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* ===== کادر مستقل سؤالات و پاسخ‌ها ===== */
+    .questions-box-wrap {
+      width: 100%;
+      margin-top: 2px;
+      background: #ffffff;
+    }
+    .questions-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-family: var(--fa-font);
+      font-size: calc(13.5px * var(--ts));
+      font-weight: bold;
+      direction: rtl;
+      background: #ffffff;
+    }
+    .questions-table th, .questions-table td {
+      border: var(--frame-w) solid var(--frame-color);
+      padding: 4px 7px;
+      vertical-align: middle;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      min-width: 0;
+    }
+    .questions-table th {
+      background-color: #ffffff;
+      text-align: center;
+      font-size: 13.8px;
+      height: 23px;
+      vertical-align: middle;
+      color: #000;
+    }
+    .chapter-banner td {
+      background-color: #ffffff !important;
+      text-align: center !important;
+      font-family: var(--fa-font);
+      font-size: 13px;
+      font-weight: bold;
+      padding: 2px 6px !important;
+      color: #000;
+      border-top: var(--frame-w) solid var(--frame-color);
+      border-bottom: var(--frame-w) solid var(--frame-color);
+    }
+    .col-row {
+      width: 7%;
+      text-align: center !important;
+      vertical-align: middle !important;
+      font-family: var(--fa-font);
+      font-size: 13.8px;
+      font-weight: bold;
+      background-color: #ffffff !important;
+    }
+    .col-desc {
+      width: 84%;
+      text-align: right !important;
+      vertical-align: middle !important;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff !important;
+      overflow: hidden;
+    }
+    .col-score {
+      width: 9%;
+      text-align: center !important;
+      vertical-align: middle !important;
+      font-family: var(--fa-font);
+      font-size: 13.2px;
+      font-weight: bold;
+      background-color: #ffffff !important;
+    }
+
+    /* ===== عنوان سؤال و برچسب بارم آبی (#1e3a8a) ===== */
+    .q-title-line {
+      font-family: var(--fa-font);
+      font-size: 13.5px;
+      font-weight: bold;
+      color: #000;
+      background-color: #ffffff;
+      margin-bottom: 2px;
+      line-height: 1.48;
+    }
+    .pts-note {
+      font-family: var(--fa-font);
+      font-size: calc(11.6px * var(--ts));
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+    .sub-pts {
+      font-family: var(--fa-font);
+      font-size: calc(11.4px * var(--ts));
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-right: 4px;
+    }
+
+    /* ===== زیرسؤال‌ها (الف، ب، پ ...) و فضای پاسخ ===== */
+    .subparts-wrap {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background-color: #ffffff;
+      max-width: 100%;
+    }
+    .subpart-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 4px 8px 5px 8px;
+      background-color: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .subpart-head {
+      font-family: var(--fa-font);
+      font-size: calc(13px * var(--ts));
+      font-weight: bold;
+      color: #000;
+      background-color: #ffffff;
+      line-height: 1.48;
+      margin-bottom: 2px;
+    }
+    .subpart-title-badge {
+      color: #1e3a8a;
+      font-weight: bold;
+      margin-left: 4px;
+    }
+    /* فضای پاسخ‌گویی: فقط در سؤالاتی که پاسخ تشریحی می‌خواهند اضافه شود
+       (در درست/نادرست، جای خالی و تستی لازم نیست). data-lines = تعداد خط در Word */
+    .subpart-work-space {
+      min-height: 36px;
+      border-bottom: 1px dotted #94a3b8;
+      margin-top: 3px;
+      padding-bottom: 2px;
+      line-height: 1.65;
+    }
+    .subpart-work-space-lg {
+      min-height: 54px;
+      border-bottom: 1px dotted #94a3b8;
+      margin-top: 3px;
+      padding-bottom: 2px;
+      line-height: 1.7;
+    }
+
+    /* ===== گزینه‌های تستی ===== */
+    /* گزینه‌های دوستونه (متن بلند) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 12px;
+      margin-top: 3px;
+      font-size: 12.8px;
+      color: #0f172a;
+    }
+    /* گزینه‌های یک‌ردیفه (کوتاه) */
+    .options-row-4 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 14px;
+      margin-top: 3px;
+      font-size: 12.8px;
+      color: #0f172a;
+    }
+    /* گزینه‌های حرف‌دار (الف - ب - پ - ت) */
+    .options-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px 10px;
+      margin-top: 4px;
+      padding: 3px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background-color: #ffffff;
+      align-items: center;
+    }
+    .opt-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--fa-font);
+      font-size: calc(13px * var(--ts));
+      font-weight: bold;
+      color: #000;
+    }
+    .opt-label {
+      color: #1e3a8a;
+      font-family: var(--fa-font);
+      font-weight: bold;
+    }
+
+    /* ===== چارچوب‌های داخلی سؤال و پاسخ ===== */
+    .fg-exam-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 3px 7px;
+      font-family: var(--fa-font);
+      font-size: 13px;
+      font-weight: bold;
+      line-height: 1.52;
+      background-color: #ffffff;
+      margin-top: 2px;
+    }
+    .answer-box-ans {
+      border: 1px solid #cbd5e1;
+      border-right: 3px solid #1e3a8a;
+      border-radius: 3px;
+      padding: 4px 8px;
+      font-family: var(--fa-font);
+      font-size: calc(12.9px * var(--ts));
+      font-weight: bold;
+      line-height: 1.52;
+      background-color: #ffffff;
+      margin-top: 2px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    /* ===== متن + شکل کنار هم ===== */
+    .q-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+    }
+    .q-text {
+      flex: 1 1 auto;
+      text-align: right;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff;
+    }
+    /* کادر شکل‌ها با پس‌زمینه کاملاً سفید */
+    .q-fig {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background: #ffffff;
+      padding: 2px 4px;
+    }
+    .q-fig svg {
+      display: block;
+      background: #ffffff;
+    }
+
+    .page-footer {
+      text-align: center;
+      font-family: var(--fa-font);
+      font-size: 12px;
+      font-weight: bold;
+      padding-top: 2px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      color: #000;
+      background: #ffffff;
+    }
+
+    /* ===== فرمول‌نویسی ریاضی (سبک MathType) — کاملاً چپ‌به‌راست ===== */
+    .mt {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      font-family: 'Times New Roman', 'B Nazanin', serif;
+      font-size: 13.5pt;
+      font-weight: bold;
+      line-height: 1.15;
+      vertical-align: -0.12em;
+      padding: 0 2px;
+      background-color: transparent;
+      max-width: 100%;
+    }
+    .mt-compact { font-size: calc(11.6pt * var(--ts)); }
+    .mt .txt {
+      font-family: 'B Nazanin', Tahoma, serif;
+      font-weight: bold;
+      font-style: normal;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .mt .num {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      font-family: 'B Nazanin', Tahoma, serif;
+      font-weight: bold;
+      font-style: normal;
+    }
+    .mt .func {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-style: normal;
+      padding-right: 1px;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .mt .var {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-style: italic;
+      letter-spacing: -0.2px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .mt .comp {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-style: italic;
+      margin: 0 -0.5px;
+    }
+    .mt .greek-lc {
+      font-family: 'Symbol', 'Times New Roman', serif;
+      font-weight: bold;
+      font-style: italic;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .mt .greek-uc {
+      font-family: 'Symbol', 'Times New Roman', serif;
+      font-weight: bold;
+      font-style: normal;
+    }
+    .mt .sym {
+      font-family: 'Times New Roman', 'Symbol', Tahoma, serif;
+      font-weight: bold;
+      font-style: normal;
+      padding: 0 2px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .mt .vec {
+      font-family: 'B Homa', 'B Nazanin', Tahoma, sans-serif;
+      font-weight: bold;
+      font-style: normal;
+    }
+    .mt .mt-paren {
+      font-family: 'Times New Roman', 'Symbol', serif;
+      font-weight: bold;
+      font-style: normal;
+      font-size: 115%;
+      line-height: 1;
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    /* توان */
+    .mt sup {
+      font-family: 'B Nazanin', 'Times New Roman', serif;
+      font-weight: bold;
+      font-size: 76%;
+      line-height: 0.8;
+      position: relative;
+      top: -0.46em;
+      vertical-align: baseline;
+      margin-left: -1px;
+      margin-right: 0.5px;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    /* علامت درجه (°) — مثل ۹۰° */
+    .mt sup .sym,
+    .mt .mt-deg {
+      font-family: 'Times New Roman', 'B Nazanin', serif;
+      font-weight: bold;
+      font-style: normal;
+      padding: 0 !important;
+      margin-left: -1.5px !important;
+      margin-right: 0 !important;
+      font-size: 0.96em;
+      line-height: 0.85;
+    }
+    /* اندیس */
+    .mt sub {
+      font-family: 'B Nazanin', 'Times New Roman', serif;
+      font-weight: bold;
+      font-size: 74%;
+      line-height: 0.85;
+      position: relative;
+      top: 0.36em;
+      vertical-align: baseline;
+      margin-left: 0.5px;
+      margin-right: 0.5px;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+
+    /* ===== نماد مثلث (Δ) بالای نام سه‌حرفی مثلث — هم‌تراز دقیق با خط متن ===== */
+    .mt-tri {
+      position: relative;
+      display: inline-block;
+      vertical-align: baseline;
+      margin: 0 2.5px;
+      padding-top: 0.68em;
+      line-height: 1.0;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .mt-tri-sym {
+      position: absolute;
+      top: 0.02em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Times New Roman', 'Symbol', serif;
+      font-weight: bold;
+      font-style: normal;
+      font-size: 0.68em;
+      line-height: 0.85;
+      pointer-events: none;
+    }
+    .mt-tri-letters {
+      display: inline-block;
+      font-family: 'Times New Roman', serif;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 0.96em;
+      line-height: 1.0;
+      vertical-align: baseline;
+      letter-spacing: 0.35px;
+    }
+    .mt-tri-letters .var { font-size: 1em; }
+
+    /* ===== رادیکال پیوسته و یکپارچه ===== */
+    .mt-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      margin: 0 2px;
+    }
+    .mt-sqrt-sign {
+      width: 0.72em;
+      min-width: 11px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+    }
+    .mt-sqrt-sign svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .mt-sqrt-body {
+      border-top: 1.65px solid #000;
+      padding: 1.5px 3px 0 1px;
+      line-height: 1.15;
+      display: inline-flex;
+      align-items: center;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+
+    /* ===== کسر با خط کسری کامل، عریض و خوانا ===== */
+    .mt-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 90%;
+      line-height: 1.18;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .mt-frac > span:first-child {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1.85px solid #000;
+      padding: 0 6px 2px 6px;
+      min-width: 1.5em;
+      text-align: center;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .mt-frac > span:last-child {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px 0 6px;
+      min-width: 1.5em;
+      text-align: center;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .math-center {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      text-align: center;
+      margin: 4px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    /* ===== نمادهای ویژه MathType (مشتق، حد، خط‌روی، کمان، کلاه) ===== */
+    .mt .mt-deriv {
+      display: inline-flex;
+      align-items: flex-start;
+      direction: ltr;
+      line-height: 1;
+      vertical-align: middle;
+      position: relative;
+      margin-right: 2px;
+    }
+    .mt .mt-deriv-base {
+      font-family: 'Times New Roman', 'Georgia', serif;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      display: inline-block;
+      padding-top: 4px;
+    }
+    .mt .mt-deriv-prime {
+      display: inline-block;
+      width: 0.34em;
+      height: 0.62em;
+      margin-left: 2.5px;
+      margin-top: -2px;
+      flex-shrink: 0;
+    }
+    .mt .mt-deriv-prime svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .mt .prime {
+      font-family: 'Times New Roman', 'Georgia', serif;
+      font-weight: 900;
+      font-style: italic;
+      display: inline-block;
+      margin-left: 0.5px;
+      margin-right: 1px;
+      line-height: 0.8;
+      vertical-align: 0.45em;
+      font-size: 96%;
+    }
+    .mt-lim {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      line-height: 1.02;
+      margin: 0 4px;
+      text-align: center;
+      direction: ltr;
+    }
+    .mt-lim > span:first-child {
+      font-family: 'Times New Roman', 'Georgia', serif;
+      font-weight: 900;
+      font-style: normal;
+      font-size: 98%;
+      line-height: 1.02;
+      padding: 0 2px;
+      letter-spacing: -0.3px;
+    }
+    .mt-lim > span:last-child {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: 'Times New Roman', 'Georgia', serif;
+      font-weight: 900;
+      font-size: 76%;
+      line-height: 1.08;
+      margin-top: 2px;
+      padding: 0 1px;
+      white-space: nowrap;
+    }
+    .mt-lim .lim-var {
+      font-family: 'Times New Roman', 'Georgia', serif;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .mt-lim .lim-arrow {
+      display: inline-flex;
+      align-items: center;
+      width: 1.15em;
+      height: 0.72em;
+      flex-shrink: 0;
+    }
+    .mt-lim .lim-arrow svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .mt-lim .lim-inf {
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-weight: 900;
+      font-style: normal;
+      line-height: 1;
+      margin-left: 1px;
+    }
+    /* خط روی حروف (پاره‌خط) */
+    .mt-over {
+      border-top: 1.4px solid #000;
+      display: inline-block;
+      line-height: 1.05;
+      padding-top: 1px;
+    }
+    /* کمان روی حروف */
+    .mt-arc-curve {
+      position: relative;
+      display: inline-block;
+      line-height: 1.05;
+      padding: 5.5px 1px 0 1px;
+    }
+    .mt-arc-curve::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 92%;
+      min-width: 12px;
+      height: 5px;
+      transform: translateX(-50%);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 7' preserveAspectRatio='none'%3E%3Cpath d='M1,6 Q12,0.5 23,6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-position: center;
+    }
+    .mt-hat {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-style: italic;
+      display: inline-block;
+    }
+    /* (قدیمی — برای سازگاری با نسخه‌های قبلی؛ برای مثلث از .mt-tri استفاده کنید) */
+    .mt-tri-top {
+      position: relative;
+      display: inline-block;
+      line-height: 1.05;
+      padding: 7px 1px 0 1px;
+    }
+    .mt-tri-top::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 9.5px;
+      height: 6.5px;
+      transform: translateX(-50%);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpolygon points='6,1 1.2,7 10.8,7' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center;
+    }
+
+    /* ===== تنظیمات خروجی PDF (چاپ) — مطابق فایل «فصل ۳ نهم» ===== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      html, body {
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+      }
+      .toolbar { display: none !important; }
+      #pdf-wrapper { width: 210mm !important; margin: 0 !important; }
+
+      /* هر .pdf-page یک صفحه چاپی است؛ با کوچک‌سازی یکنواخت (zoom 0.92)،
+         ردیف پایانی و پاورقی به صفحه بعد رانده نمی‌شوند. */
+      .pdf-page {
+        zoom: 0.92 !important;
+        width: 228.26087mm !important;
+        min-height: 322.82609mm !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 5.97826mm 9.23913mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        overflow: visible !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid-page !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .pdf-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .page-content {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .header-box-wrap, .header-table, .header-table tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .questions-table {
+        width: 100% !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+      }
+      .questions-table tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .page-footer {
+        flex-shrink: 0 !important;
+      }
+    }
+  
+/* ================= اصلاح تراز کسرها (خط کسری روی محور ریاضی خط متن) ================= */
+.mt{ vertical-align: baseline; }
+.mt:has(.mt-frac), .mt.has-frac{ vertical-align: middle; }
+.mt-frac{ vertical-align: middle; align-self: center; margin: 0 3px; font-size: 92%; line-height: 1.2; }
+.mt-frac > span:first-child{ border-bottom: 1.7px solid #000; padding: 0 5px 1px 5px; min-width: 1.2em; }
+.mt-frac > span:last-child{ border-top: 1.7px solid transparent; padding: 1px 5px 0 5px; min-width: 1.2em; }
+.q-title-line, .subpart-head{ line-height: 1.75; }
+.options-row-4 > div, .options-grid > div{ display:flex; align-items:center; gap:5px; }
+
+/* ================= عبارت ریاضی چپ‌به‌راست + جای پاسخ در سمت راست ================= */
+.math-line{ display:flex; direction:ltr; align-items:center; gap:10px; margin:3px 0 2px; min-height:34px; }
+.ml-expr{ flex:0 1 auto; max-width:64%; direction:ltr; text-align:left; }
+.ml-ans{ flex:1 1 auto; align-self:stretch; min-height:30px; border-bottom:1px dotted #94a3b8; }
+#pdf-wrapper.no-lines .ml-ans{ border-bottom-color:transparent; }
+#pdf-wrapper.no-lines .subpart-work-space, #pdf-wrapper.no-lines .subpart-work-space-lg{ display:none; }
+.ans-inline{ margin-top:5px; border-right-color:#047857 !important; background:#f0fdf4 !important; }
+.ans-inline > .ans-tag{ color:#047857; }
+
+/* ================= نوار تنظیمات ================= */
+.settings{ max-width:210mm; margin:0 auto 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; font-family:var(--fa-font); font-weight:bold; font-size:12.5px; }
+.settings summary{ cursor:pointer; font-size:14px; color:#0f172a; }
+.s-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px 12px; margin-top:10px; }
+.s-grid label{ display:flex; flex-direction:column; gap:3px; color:#334155; }
+.s-grid input[type=text], .s-grid select{ font-family:var(--fa-font); font-weight:bold; font-size:12.5px; padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; background:#fff; }
+.s-grid input[type=color]{ width:100%; height:28px; border:1px solid #cbd5e1; border-radius:5px; padding:0; background:#fff; }
+.s-grid .chk{ flex-direction:row; align-items:center; gap:6px; }
+.s-title{ grid-column:1/-1; color:#1e3a8a; border-bottom:1px solid #cbd5e1; padding-bottom:2px; margin-top:4px; }
+.s-note{ grid-column:1/-1; color:#475569; font-size:12px; line-height:1.8; }
+.btn-green{ background-color:#047857; } .btn-green:hover{ background-color:#065f46; }
+.btn-gray{ background-color:#475569; } .btn-gray:hover{ background-color:#334155; }
+.btn-orange{ background-color:#b45309; } .btn-orange:hover{ background-color:#92400e; }
+#shapeLib{ max-width:210mm; margin:0 auto 14px; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:12px 14px; font-family:var(--fa-font); }
+.lib-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:8px; }
+.lib-card{ border:1px solid #cbd5e1; border-radius:6px; padding:6px 8px; display:flex; flex-direction:column; gap:5px; align-items:center; font-size:12px; }
+.lib-card svg{ max-width:100%; height:auto; background:#fff; }
+.lib-card button{ font-family:var(--fa-font); font-size:11.5px; padding:2px 8px; cursor:pointer; }
+.pdf-page.page-frame{ box-shadow: inset 0 0 0 var(--frame-w) var(--frame-color), 0 4px 12px rgba(0,0,0,0.08); }
+
+@media print{
+  .settings, #shapeLib{ display:none !important; }
+  .pdf-page[hidden]{ display:none !important; }
+  .pdf-page.page-frame{ box-shadow: inset 0 0 0 var(--frame-w) var(--frame-color) !important; }
+  .mt:has(.mt-frac){ vertical-align: middle; }
+}
+
+  </style>
+</head>
+<body>
+  
+
+  
+
+  
+
+  <!--
+  ================= راهنمای نگارش سؤال جدید (فقط برای طراح؛ چاپ نمی‌شود) =================
+  ▪ هر سؤال یک ردیف <tr data-q="شماره"> در #examBody است: ستون ردیف، ستون شرح (.col-desc)، ستون بارم.
+  ▪ پاسخ تشریحی هر سؤال: داخل همان .col-desc به‌صورت <div class="ans-src" hidden>…</div> نوشته می‌شود؛
+    خودکار یا در پاسخ‌برگ پایانی یا کنار سؤال قرار می‌گیرد (طبق تنظیمات).
+  ▪ عبارت ریاضی چپ‌به‌راست با جای پاسخ در سمت راست:
+    <div class="math-line"><div class="ml-expr"><span class="mt">…</span></div><div class="ml-ans"></div></div>
+  ▪ کسر: <span class="mt-frac"><span>صورت</span><span>مخرج</span></span> داخل <span class="mt"> (خودکار روی خط متن تراز می‌شود)
+  ▪ شکل کنار متن: .q-flex > .q-text + .q-fig > svg (از «کتابخانه شکل‌های دقیق»؛ فقط با ویژگی‌های SVG، بدون CSS)
+  ▪ فرمول‌های دیگر (مثلث، زاویه، توان، رادیکال، حد، مشتق): همان کلاس‌های .mt نسخه ۸
+  ===========================================================================================
+  -->
+
+  <div id="pdf-wrapper" class="no-lines">
+<div class="pdf-page" data-sec="exam"><div class="page-content">
+<div class="header-box-wrap"><table class="header-table" data-role="header">
+<colgroup><col style="width:28%;"><col style="width:47%;"><col style="width:25%;"></colgroup>
+<tbody><tr>
+<td style="width:28%;">نام و نام خانوادگی: .................<br>کلاس: ........... &nbsp; تاریخ: ...........<br>تنظیم: <span data-h="teacher">حسین لهراب و مهدی راه نما</span><br>مدت آزمون: <span data-h="time">90 دقیقه</span></td>
+<td class="header-center" style="width:47%;">
+<div style="font-size:13.5px;color:#000;" data-h="org">اداره کل آموزش و پرورش استان چهارمحال و بختیاری</div>
+<div style="font-size:13.2px;color:#000;" data-h="group">گروه آموزشی ریاضی  متوسطه دوم استان چهارمحال و بختیاری</div>
+<div style="font-size:12.4px;margin-bottom:2px;">کانال شاد: <a href="https://shad.ir/Math_chb" target="_blank" rel="noopener noreferrer" class="header-link" data-h-link="channel">https://shad.ir/Math_chb</a></div>
+<div style="font-size:13.6px;color:#000;" data-h="title">ریاضی و امار3</div>
+<div style="font-size:12.6px;color:#1e3a8a;" data-h="sub">نوبت اول دی ماه</div></td>
+<td style="width:25%;">تعداد سؤالات: <span data-h="count">۵ سؤال</span><br>نمره کل: <span data-h="total">۱۶</span><br>نمره دانش‌آموز: ...............<br>صفحه <span class="pg-n">۱</span> از <span class="pg-t">۱</span></td>
+</tr></tbody></table></div>
+<div class="questions-box-wrap"><table class="questions-table" data-role="questions" id="examTable"><colgroup><col style="width:7%;"><col style="width:84%;"><col style="width:9%;"></colgroup>
+<thead><tr><th class="col-row">ردیف</th><th class="col-desc" style="text-align:center !important;color:#000;">شرح سؤالات <span data-h="course">ریاضی پایه دوازدهم</span></th><th class="col-score">بارم</th></tr></thead>
+<tbody id="examBody">
+<tr class="chapter-banner"><td colspan="3">بسمه تعالی — با دقت بخوانید و به سؤالات زیر پاسخ دهید</td></tr>
+<tr data-q="۱">
+<td class="col-row"><span class="mt"><span class="num">۱</span></span></td>
+<td class="col-desc">
+<div class="q-title-line">حاصل هر عبارت را به ساده‌ترین شکل بنویسید. <span class="pts-note">(هر قسمت ۱ نمره)</span></div>
+<div class="subparts-wrap">
+<div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">الف)</span></div><div class="math-line"><div class="ml-expr"><span class="mt"><span class="mt-frac"><span><span class="num">۱</span></span><span><span class="num">۲</span></span></span><span class="sym">+</span><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۴</span></span></span><span class="sym">=</span></span></div><div class="ml-ans"></div></div></div>
+<div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">ب)</span></div><div class="math-line"><div class="ml-expr"><span class="mt"><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۳</span></span></span><span class="sym">×</span><span class="mt-frac"><span><span class="num">۹</span></span><span><span class="num">۴</span></span></span><span class="sym">=</span></span></div><div class="ml-ans"></div></div></div>
+<div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">ج)</span></div><div class="math-line"><div class="ml-expr"><span class="mt">(<span class="sym">−</span><span class="num">۲</span>)<sup><span class="num">۳</span></sup><span class="sym">+</span><span class="num">۵</span><sup><span class="num">۰</span></sup><span class="sym">=</span></span></div><div class="ml-ans"></div></div></div>
+</div>
+
+</td>
+<td class="col-score"><span class="mt"><span class="num">۳</span></span></td>
+</tr>
+<tr data-q="۲">
+<td class="col-row"><span class="mt"><span class="num">۲</span></span></td>
+<td class="col-desc">
+<div class="q-title-line">درستی یا نادرستی هر جمله را مشخص کنید. <span class="pts-note">(هر قسمت ۱ نمره)</span></div>
+<div class="subparts-wrap">
+<div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">الف)</span> مجموع زاویه‌های داخلی هر مثلث برابر <span class="mt"><span class="num">۱۸۰</span><sup><span class="sym mt-deg">°</span></sup></span> است. ...............</div></div>
+<div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">ب)</span> در مثلث <span class="mt"><span class="mt-tri"><span class="mt-tri-sym">Δ</span><span class="mt-tri-letters"><span class="var">ABC</span></span></span></span> اگر <span class="mt"><span class="var">Â</span><span class="sym">=</span><span class="num">۹۰</span><sup><span class="sym mt-deg">°</span></sup></span> باشد، ضلع <span class="mt"><span class="var">BC</span></span> بزرگ‌ترین ضلع است. ...............</div></div>
+<div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">ج)</span> هر دو مثلث متشابه، هم‌نهشت نیز هستند. ...............</div></div>
+</div>
+
+</td>
+<td class="col-score"><span class="mt"><span class="num">۳</span></span></td>
+</tr>
+<tr data-q="۳">
+<td class="col-row"><span class="mt"><span class="num">۳</span></span></td>
+<td class="col-desc">
+<div class="q-title-line">گزینه درست را انتخاب کنید. <span class="pts-note">(هر قسمت ۲ نمره)</span></div>
+<div class="subparts-wrap">
+<div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">*</span> اگر نسبت تشابه دو مثلث <span class="mt"><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۳</span></span></span></span> و ضلع مثلث بزرگ‌تر <span class="mt"><span class="num">۱۵</span><span class="var">cm</span></span> باشد، ضلع متناظر در مثلث کوچک‌تر چند سانتی‌متر است؟</div>
+<div class="options-row-4"><div>۱) <span class="mt"><span class="num">۱۲</span></span></div><div>۲) <span class="mt"><span class="num">۱۰</span></span></div><div>۳) <span class="mt"><span class="num">۲۲/۵</span></span></div><div>۴) <span class="mt"><span class="num">۱۳/۵</span></span></div></div></div>
+<div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">**</span> کدام کسر با <span class="mt"><span class="mt-frac"><span><span class="num">۶</span></span><span><span class="num">۸</span></span></span></span> برابر است؟</div>
+<div class="options-row-4"><div>۱) <span class="mt"><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۴</span></span></span></span></div><div>۲) <span class="mt"><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۳</span></span></span></span></div><div>۳) <span class="mt"><span class="mt-frac"><span><span class="num">۴</span></span><span><span class="num">۵</span></span></span></span></div><div>۴) <span class="mt"><span class="mt-frac"><span><span class="num">۶</span></span><span><span class="num">۷</span></span></span></span></div></div></div>
+</div>
+
+</td>
+<td class="col-score"><span class="mt"><span class="num">۴</span></span></td>
+</tr>
+<tr data-q="۴">
+<td class="col-row"><span class="mt"><span class="num">۴</span></span></td>
+<td class="col-desc">
+<div class="q-flex"><div class="q-text">
+<div class="q-title-line">در شکل مقابل <span class="mt"><span class="var">B̂</span><span class="sym">=</span><span class="num">۹۰</span><sup><span class="sym mt-deg">°</span></sup></span> و <span class="mt"><span class="var">Ĉ</span><span class="sym">=</span><span class="num">۳۰</span><sup><span class="sym mt-deg">°</span></sup></span> است. اندازه‌ی زاویه‌ی <span class="mt"><span class="var">Â</span></span> را در مثلث <span class="mt"><span class="mt-tri"><span class="mt-tri-sym">Δ</span><span class="mt-tri-letters"><span class="var">ABC</span></span></span></span> به دست آورید. <span class="pts-note">(۳ نمره)</span></div>
+<div class="subpart-work-space" data-lines="3"></div></div>
+<div class="q-fig"><svg width="150" height="92" viewBox="0 0 150 92" preserveAspectRatio="xMidYMid meet">
+<polygon points="30,14 30,72 130,72" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.65"></polygon>
+<polyline points="30,66 36,66 36,72" fill="none" stroke="#dc2626" stroke-width="1.35"></polyline>
+<path d="M 112,72 A 18,18 0 0,1 114.4,63" fill="none" stroke="#dc2626" stroke-width="1.35"></path>
+<circle cx="30" cy="14" r="2.2" fill="#1e3a8a"></circle><circle cx="30" cy="72" r="2.2" fill="#1e3a8a"></circle><circle cx="130" cy="72" r="2.2" fill="#1e3a8a"></circle>
+<text x="19.56" y="16" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">A</text>
+<text x="20.56" y="85" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">B</text>
+<text x="134.56" y="80" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">C</text>
+<text x="92" y="67" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۳۰°</text>
+</svg></div></div>
+
+</td>
+<td class="col-score"><span class="mt"><span class="num">۳</span></span></td>
+</tr>
+<tr data-q="۵">
+<td class="col-row"><span class="mt"><span class="num">۵</span></span></td>
+<td class="col-desc">
+<div class="q-flex"><div class="q-text">
+<div class="q-title-line">کدام‌یک از شکل‌های زیر با هم متشابه‌اند؟ دلیل خود را بنویسید. <span class="pts-note">(۳ نمره)</span></div>
+<div class="subpart-work-space" data-lines="3"></div></div>
+<div class="q-fig"><svg width="318.56" height="78" viewBox="0 0 318.56 78" preserveAspectRatio="xMidYMid meet">
+<!-- شکل اول: مثلث متساوی‌الاضلاع به ضلع ۳ -->
+<polygon points="34,16 12,56 56,56" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"></polygon>
+<line x1="20" y1="34" x2="26" y2="38" stroke="#1e3a8a" stroke-width="1.3"></line>
+<line x1="48" y1="34" x2="42" y2="38" stroke="#1e3a8a" stroke-width="1.3"></line>
+<text x="19.56" y="38" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#0f172a">۳</text>
+<text x="57.56" y="38" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#0f172a">۳</text>
+<text x="38.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#0f172a">۳</text>
+<!-- شکل دوم: مثلث متساوی‌الاضلاع به ضلع ۲ -->
+<polygon points="88,26 72,56 104,56" fill="#fef3c7" fill-opacity="0.75" stroke="#d97706" stroke-width="1.6"></polygon>
+<line x1="77" y1="39" x2="83" y2="43" stroke="#d97706" stroke-width="1.3"></line>
+<line x1="99" y1="39" x2="93" y2="43" stroke="#d97706" stroke-width="1.3"></line>
+<text x="75.56" y="42" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b45309">۲</text>
+<text x="109.56" y="42" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b45309">۲</text>
+<text x="92.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b45309">۲</text>
+<!-- شکل سوم: ذوزنقه متساوی‌الساقین کوچک (۳، ۲، ۴، ۲) -->
+<polygon points="148,26 176,26 190,56 134,56" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"></polygon>
+<polyline points="159,23 164,26 159,29" fill="none" stroke="#059669" stroke-width="1.3"></polyline>
+<polyline points="163,23 168,26 163,29" fill="none" stroke="#059669" stroke-width="1.3"></polyline>
+<polyline points="159,53 164,56 159,59" fill="none" stroke="#059669" stroke-width="1.3"></polyline>
+<polyline points="163,53 168,56 163,59" fill="none" stroke="#059669" stroke-width="1.3"></polyline>
+<text x="166.56" y="21" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۳</text>
+<text x="138.56" y="43" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۲</text>
+<text x="194.56" y="43" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۲</text>
+<text x="166.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۴</text>
+<!-- شکل چهارم: ذوزنقه متساوی‌الساقین بزرگ (۴، ۳، ۵، ۳) -->
+<polygon points="236,18 282,18 302,56 216,56" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"></polygon>
+<polyline points="256,15 261,18 256,21" fill="none" stroke="#dc2626" stroke-width="1.3"></polyline>
+<polyline points="260,15 265,18 260,21" fill="none" stroke="#dc2626" stroke-width="1.3"></polyline>
+<polyline points="256,53 261,56 256,59" fill="none" stroke="#dc2626" stroke-width="1.3"></polyline>
+<polyline points="260,53 265,56 260,59" fill="none" stroke="#dc2626" stroke-width="1.3"></polyline>
+<text x="263.56" y="13" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۴</text>
+<text x="222.56" y="39" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۳</text>
+<text x="304.56" y="39" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۳</text>
+<text x="263.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۵</text>
+</svg></div></div>
+
+</td>
+<td class="col-score"><span class="mt"><span class="num">۳</span></span></td>
+</tr>
+</tbody></table></div></div>
+<div class="page-footer"><span data-h="title">ریاضی و امار3</span> — صفحه <span class="pg-n">۱</span> از <span class="pg-t">۱</span></div></div>
+<div class="pdf-page" data-sec="ans" id="ansPage"><div class="page-content">
+<div class="header-box-wrap"><table class="header-table" data-role="header">
+<colgroup><col style="width:28%;"><col style="width:47%;"><col style="width:25%;"></colgroup>
+<tbody><tr>
+<td style="width:28%;">درس: <span data-h="course">ریاضی پایه دوازدهم</span><br>موضوع: <span data-h="sub">نوبت اول دی ماه</span><br>تنظیم: <span data-h="teacher">حسین لهراب و مهدی راه نما</span></td>
+<td class="header-center" style="width:47%;">
+<div style="font-size:13.5px;color:#000;" data-h="org">اداره کل آموزش و پرورش استان چهارمحال و بختیاری</div>
+<div style="font-size:13.2px;color:#000;" data-h="group">گروه آموزشی ریاضی  متوسطه دوم استان چهارمحال و بختیاری</div>
+<div style="font-size:12.4px;margin-bottom:2px;">کانال شاد: <a href="https://shad.ir/Math_chb" target="_blank" rel="noopener noreferrer" class="header-link" data-h-link="channel">https://shad.ir/Math_chb</a></div>
+<div style="font-size:13.2px;color:#1e3a8a;">پاسخ‌نامه تشریحی و راهنمای تصحیح</div></td>
+<td style="width:25%;text-align:center !important;">نمره کل: <span data-h="total">۱۶</span><br>صفحه پاسخ <span class="pg-n">۱</span> از <span class="pg-t">۱</span></td>
+</tr></tbody></table></div>
+<div class="questions-box-wrap"><table class="questions-table" data-role="questions"><colgroup><col style="width:7%;"><col style="width:84%;"><col style="width:9%;"></colgroup>
+<thead><tr><th class="col-row">ردیف</th><th class="col-desc" style="text-align:center !important;color:#000;">پاسخ تشریحی و بارم‌بندی تفصیلی</th><th class="col-score">بارم</th></tr></thead>
+<tbody id="ansBody"><tr class="chapter-banner"><td colspan="3">پاسخ‌نامه تشریحی</td></tr><tr data-q="۱"><td class="col-row"><span class="mt"><span class="num">۱</span></span></td><td class="col-desc"><div class="answer-box-ans"><strong>الف)</strong> مخرج مشترک ۴ است: <span class="sub-pts">۰/۲۵</span><div class="math-center"><span class="mt"><span class="mt-frac"><span><span class="num">۱</span></span><span><span class="num">۲</span></span></span><span class="sym">+</span><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۴</span></span></span><span class="sym">=</span><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۴</span></span></span><span class="sym">+</span><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۴</span></span></span><span class="sym">=</span><span class="mt-frac"><span><span class="num">۵</span></span><span><span class="num">۴</span></span></span></span></div>
+<strong>ب)</strong> ضرب صورت‌ها و مخرج‌ها و ساده کردن: <span class="sub-pts">۰/۲۵</span><div class="math-center"><span class="mt"><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۳</span></span></span><span class="sym">×</span><span class="mt-frac"><span><span class="num">۹</span></span><span><span class="num">۴</span></span></span><span class="sym">=</span><span class="mt-frac"><span><span class="num">۱۸</span></span><span><span class="num">۱۲</span></span></span><span class="sym">=</span><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۲</span></span></span></span></div>
+<strong>ج)</strong> توان فرد عدد منفی، منفی می‌شود و هر عدد غیرصفر به توان صفر برابر یک است: <span class="sub-pts">۰/۲۵</span><div class="math-center"><span class="mt">(<span class="sym">−</span><span class="num">۲</span>)<sup><span class="num">۳</span></sup><span class="sym">+</span><span class="num">۵</span><sup><span class="num">۰</span></sup><span class="sym">=</span><span class="sym">−</span><span class="num">۸</span><span class="sym">+</span><span class="num">۱</span><span class="sym">=</span><span class="sym">−</span><span class="num">۷</span></span></div></div></td><td class="col-score"><span class="mt"><span class="num">۳</span></span></td></tr><tr data-q="۲"><td class="col-row"><span class="mt"><span class="num">۲</span></span></td><td class="col-desc"><div class="answer-box-ans"><strong>الف) درست.</strong> <span class="sub-pts">۰/۲۵</span><br><strong>ب) درست</strong> — ضلع روبه‌رو به زاویه قائمه (وتر) بزرگ‌ترین ضلع است. <span class="sub-pts">۰/۲۵</span><br><strong>ج) نادرست</strong> — مثلث‌های متشابه فقط هم‌شکل‌اند و لزوماً هم‌اندازه نیستند. <span class="sub-pts">۰/۵</span></div></td><td class="col-score"><span class="mt"><span class="num">۳</span></span></td></tr><tr data-q="۳"><td class="col-row"><span class="mt"><span class="num">۳</span></span></td><td class="col-desc"><div class="answer-box-ans"><strong>*</strong> ضلع کوچک‌تر = نسبت تشابه × ضلع بزرگ‌تر: <span class="sub-pts">۱</span><div class="math-center"><span class="mt"><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۳</span></span></span><span class="sym">×</span><span class="num">۱۵</span><span class="sym">=</span><span class="num">۱۰</span><span class="var">cm</span></span></div><strong>گزینه ۲</strong> درست است. <span class="sub-pts">۱</span><br>
+<strong>**</strong> با تقسیم صورت و مخرج بر ۲: <span class="sub-pts">۱</span><div class="math-center"><span class="mt"><span class="mt-frac"><span><span class="num">۶</span></span><span><span class="num">۸</span></span></span><span class="sym">=</span><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۴</span></span></span></span></div><strong>گزینه ۱</strong> درست است. <span class="sub-pts">۱</span></div></td><td class="col-score"><span class="mt"><span class="num">۴</span></span></td></tr><tr data-q="۴"><td class="col-row"><span class="mt"><span class="num">۴</span></span></td><td class="col-desc"><div class="answer-box-ans"><strong>گام اول:</strong> مجموع زاویه‌های داخلی مثلث <span class="mt"><span class="mt-tri"><span class="mt-tri-sym">Δ</span><span class="mt-tri-letters"><span class="var">ABC</span></span></span></span> برابر <span class="mt"><span class="num">۱۸۰</span><sup><span class="sym mt-deg">°</span></sup></span> است. <span class="sub-pts">۱</span>
+<div class="math-center"><span class="mt"><span class="var">Â</span><span class="sym">+</span><span class="var">B̂</span><span class="sym">+</span><span class="var">Ĉ</span><span class="sym">=</span><span class="num">۱۸۰</span><sup><span class="sym mt-deg">°</span></sup></span></div>
+<strong>گام دوم:</strong> جایگذاری مقدارها: <span class="sub-pts">۱</span>
+<div class="math-center"><span class="mt"><span class="var">Â</span><span class="sym">=</span><span class="num">۱۸۰</span><sup><span class="sym mt-deg">°</span></sup><span class="sym">−</span><span class="num">۹۰</span><sup><span class="sym mt-deg">°</span></sup><span class="sym">−</span><span class="num">۳۰</span><sup><span class="sym mt-deg">°</span></sup><span class="sym">=</span><span class="num">۶۰</span><sup><span class="sym mt-deg">°</span></sup></span></div>
+<strong>نتیجه نهایی:</strong> <span class="mt"><span class="var">Â</span><span class="sym">=</span><span class="num">۶۰</span><sup><span class="sym mt-deg">°</span></sup></span> <span class="sub-pts">۱</span></div></td><td class="col-score"><span class="mt"><span class="num">۳</span></span></td></tr><tr data-q="۵"><td class="col-row"><span class="mt"><span class="num">۵</span></span></td><td class="col-desc"><div class="answer-box-ans"><strong>گام اول:</strong> دو مثلث متساوی‌الاضلاع همواره هم‌شکل‌اند؛ اضلاع آن‌ها <span class="mt"><span class="num">۳</span></span> و <span class="mt"><span class="num">۲</span></span> و نسبت تشابه <span class="mt"><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۲</span></span></span></span> است. <span class="sub-pts">۱/۵</span><br>
+<strong>گام دوم:</strong> دو ذوزنقه را مقایسه می‌کنیم: نسبت قاعده‌های کوچک <span class="mt"><span class="mt-frac"><span><span class="num">۴</span></span><span><span class="num">۳</span></span></span></span> و نسبت قاعده‌های بزرگ <span class="mt"><span class="mt-frac"><span><span class="num">۵</span></span><span><span class="num">۴</span></span></span></span> است که با هم برابر نیستند، پس متشابه نیستند. <span class="sub-pts">۱</span><br>
+<strong>نتیجه نهایی:</strong> فقط دو مثلث متساوی‌الاضلاع متشابه‌اند. <span class="sub-pts">۰/۵</span></div></td><td class="col-score"><span class="mt"><span class="num">۳</span></span></td></tr></tbody></table></div></div>
+<div class="page-footer">پاسخ‌نامه تشریحی <span data-h="title">ریاضی و امار3</span> — صفحه <span class="pg-n">۱</span> از <span class="pg-t">۱</span></div></div>
+  </div>
+
+  
+
+
+</body></html>
